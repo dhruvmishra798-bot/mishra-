@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy New Year Didi</title>
+
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+/* Animated Gradient */
+body {
+  background: linear-gradient(270deg,
+    #020024,
+    #090979,
+    #6a11cb,
+    #2575fc,
+    #ff512f,
+    #f09819
+  );
+  background-size: 1200% 1200%;
+  animation: gradientMove 20s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Center Text */
+#center {
+  position: absolute;
+  width: 100%;
+  top: 40%;
+  text-align: center;
+  z-index: 5;
+}
+
+#center h1 {
+  font-size: 55px;
+  animation: rainbow 4s infinite;
+}
+
+#center p {
+  font-size: 22px;
+  opacity: 0.9;
+}
+
+@keyframes rainbow {
+  0% { color: gold; }
+  25% { color: pink; }
+  50% { color: cyan; }
+  75% { color: orange; }
+  100% { color: gold; }
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(6); opacity: 0; }
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(110vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Light Orbs */
+.orb {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 60%);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: floatOrb 15s linear infinite;
+}
+
+@keyframes floatOrb {
+  from { transform: translateY(120vh); }
+  to { transform: translateY(-40vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb" style="left:10%; animation-duration:18s;"></div>
+<div class="orb" style="left:50%; animation-duration:22s;"></div>
+<div class="orb" style="left:80%; animation-duration:20s;"></div>
+
+<div id="center">
+  <h1>🎉 Happy New Year Didi 🎉</h1>
+  <p>✨ A year full of magic, love & happiness ✨</p>
+</div>
+
+<script>
+// Stars
+for (let i = 0; i < 200; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * innerWidth + "px";
+  star.style.top = Math.random() * innerHeight + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(star);
+}
+
+// Fireworks
+setInterval(() => {
+  const fw = document.createElement("div");
+  fw.className = "firework";
+  fw.style.left = Math.random() * innerWidth + "px";
+  fw.style.top = Math.random() * innerHeight / 2 + "px";
+  fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+  document.body.appendChild(fw);
+  setTimeout(() => fw.remove(), 1500);
+}, 400);
+
+// Hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * innerWidth + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 600);
+</script>
+
+</body>
+</html>
